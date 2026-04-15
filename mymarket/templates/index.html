@@ -1,0 +1,65 @@
+{% extends 'basea.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+
+<!-- ===================== ITEMS SECTION ===================== -->
+<div class="mt-6 px-6 py-12 bg-gray-500 rounded-xl">
+  <h2 class="mb-12 text-2xl text-center">Newest items</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    {% for item in items %}
+      <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition">
+
+        <a href="{% url 'Product:detail' item.id %}">
+
+          <!-- IMAGE -->
+          <div class="w-full h-48 flex items-center justify-center bg-gray-100">
+            {% if item.image %}
+              <img src="{{ item.image.url }}" class="max-h-full max-w-full object-contain">
+            {% else %}
+              <img src="/media/Product_images/default.jpg" class="max-h-full max-w-full object-contain">
+            {% endif %}
+          </div>
+
+          <!-- DETAILS -->
+          <div class="p-4">
+            <h2 class="text-lg font-semibold">{{ item.name }}</h2>
+            <p class="text-gray-500">Price: {{ item.price }}</p>
+          </div>
+
+        </a>
+
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+<!-- ===================== CATEGORIES SECTION ===================== -->
+<div class="mt-6 px-6 py-12 bg-gray-500 rounded-xl">
+  <h2 class="mb-12 text-2xl text-center">Categories</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    {% for category in categories %}
+      <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition">
+
+        <a href="#">
+
+          <div class="p-6 text-center">
+            <h2 class="text-xl font-semibold">{{ category.name }}</h2>
+            <p class="text-gray-500">{{ category.Product.count }} items</p>
+          </div>
+
+        </a>
+
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}
